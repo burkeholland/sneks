@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7fbfc" />
+    <meta
+      name="description"
+      content="SNEK GAME — a minimal 3D snake game with a glassy board and crisp controls."
+    />
+    <title>SNEK GAME</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-phase="ready">
+    <main class="stage">
+      <canvas id="scene" aria-label="Three.js 3D snake arena"></canvas>
+
+      <div class="stage__grain" aria-hidden="true"></div>
+      <div class="stage__vignette" aria-hidden="true"></div>
+
+      <header class="ui-shell" aria-label="Game interface">
+        <section id="instructionsHero" class="hero">
+          <h1 class="hero__title">SNEK GAME</h1>
+        </section>
+      </header>
+
+      <section class="touch-pad" aria-label="Touch controls">
+        <button class="pad pad--up" type="button" data-direction="up" aria-label="Up">
+          ▲
+        </button>
+        <button class="pad pad--left" type="button" data-direction="left" aria-label="Left">
+          ◀
+        </button>
+        <button
+          class="pad pad--center"
+          type="button"
+          data-action="primary"
+          aria-label="Start game"
+        >
+          ⏯
+        </button>
+        <button
+          class="pad pad--right"
+          type="button"
+          data-direction="right"
+          aria-label="Right"
+        >
+          ▶
+        </button>
+        <button class="pad pad--down" type="button" data-direction="down" aria-label="Down">
+          ▼
+        </button>
+      </section>
+
+      <section id="overlay" class="overlay" aria-hidden="false">
+        <div class="overlay__stack">
+          <div class="overlay__card" role="button" tabindex="0">
+            <p class="overlay__kicker">Ready</p>
+            <h2 id="overlayTitle" class="overlay__title">Press Space</h2>
+            <p id="overlayBody" class="overlay__body">
+              Use Spacebar, the d-pad, or a swipe to start the run.
+            </p>
+          </div>
+
+          <button id="overlayRestartAction" class="button button--secondary overlay__button" type="button" hidden>
+            Restart
+          </button>
+        </div>
+      </section>
+
+      <p id="overlayAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+      <footer class="stage-footer" aria-label="Current score">
+        <span class="stage-footer__label">Score</span>
+        <strong id="scoreValue">00</strong>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

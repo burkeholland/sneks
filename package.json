@@ -1,0 +1,9 @@
+{
+  "name": "neon-snek-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check main.js",
+    "serve": "python3 -m http.server 4173"
+  }
+}
